@@ -1,0 +1,14 @@
+#!/bin/sh
+# Sveglia: con "dpkg -r" (remove) o "dpkg -P" (purge) cancello token e preferenze.
+# Mai durante un aggiornamento (upgrade): il token deve restare.
+P=/var/mobile/Library/Preferences
+case "$1" in
+    remove|purge)
+        rm -f "$P/ch.isan.sveglia.plist" "$P/ch.isan.sveglia.token" "$P/ch.isan.sveglia.token.tmp"
+        # cfprefsd tiene in memoria le preferenze lette: lo chiudo con SIGTERM (non -9, cosi' le
+        # preferenze non ancora scritte delle altre app vengono salvate); launchd lo riavvia da solo
+        # alla prossima richiesta e rilegge dal disco, dove il nostro file non c'e' piu'.
+        killall cfprefsd 2>/dev/null || true
+        ;;
+esac
+exit 0

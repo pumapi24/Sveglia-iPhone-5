@@ -1,0 +1,1 @@
+umask 077; F=/var/mobile/Library/Preferences/ch.isan.sveglia.token; cat > "$F.tmp" && chown 501:501 "$F.tmp" && chmod 600 "$F.tmp" && mv -f "$F.tmp" "$F" && echo OK

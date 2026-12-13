@@ -1,0 +1,23 @@
+PASS file assente                                 esito=0 salvato=False file_rimasto=False  
+PASS token + a capo -> importato, file cancellato esito=1 salvato=True file_rimasto=False  Token importato
+PASS spazi/tab/CRLF tolti                         esito=1 salvato=True file_rimasto=False  Token importato
+PASS token senza a capo                           esito=1 salvato=True file_rimasto=False  Token importato
+PASS file vuoto                                   esito=3 salvato=False file_rimasto=False  Il file del token era vuoto: nessun token importato. / Rifai il comando dalla VM.
+PASS solo spazi                                   esito=3 salvato=False file_rimasto=False  Il file del token era vuoto: nessun token importato. / Rifai il comando dalla VM.
+PASS spazio dentro il token -> non valido         esito=4 salvato=False file_rimasto=False  Il file del token non contiene un token valido. / Rifai il comando dalla VM.
+PASS troppo corto -> non valido                   esito=4 salvato=False file_rimasto=False  Il file del token non contiene un token valido. / Rifai il comando dalla VM.
+PASS troppo lungo -> non valido                   esito=4 salvato=False file_rimasto=False  Il file del token non contiene un token valido. / Rifai il comando dalla VM.
+PASS file > 4096 byte -> non valido               esito=4 salvato=False file_rimasto=False  Il file del token non contiene un token valido. / Rifai il comando dalla VM.
+PASS non UTF-8 -> non valido                      esito=4 salvato=False file_rimasto=False  Il file del token non contiene un token valido. / Rifai il comando dalla VM.
+PASS cartella al posto del file -> non valido, non toccata esito=4 salvato=False file_rimasto=True  Il file del token non contiene un token valido. / Rifai il comando dalla VM.
+PASS link simbolico -> non valido, non seguito    esito=4 salvato=False file_rimasto=False  Il file del token non contiene un token valido. / Rifai il comando dalla VM.
+     (file puntato dal link ancora presente: True)
+PASS file non leggibile                           esito=5 salvato=False file_rimasto=True  Non riesco a leggere il file del token. / Rifai il comando dalla VM.
+PASS cancellazione impossibile -> salvato, avviso esito=2 salvato=True file_rimasto=True  Token importato, ma il file non si cancella. / Cancellalo dalla VM (vedi INSTALLA.txt).
+PASS parte remota (root, umask 077, 501:501, 600, mv) uid=501 gid=501 mode=600 out=b'OK'
+PASS app come uid 501 legge e cancella il file    esito=1 salvato=True file_rimasto=False  Token importato
+PASS comando VM completo, token digitato          exit=0 out='OK' (token mai stampato: True)
+PASS   ...e l'app (uid 501) lo importa            esito=1 salvato=True file_rimasto=False  Token importato
+PASS comando VM, invio a vuoto                    exit=0 out='Token vuoto: niente inviato' (token mai stampato: True)
+
+21/21 prove superate

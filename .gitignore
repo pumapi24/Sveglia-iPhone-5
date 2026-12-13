@@ -1,0 +1,26 @@
+# Segreti: mai nel repo
+.env
+secrets/
+!hub-luci/data-esempio/secrets/
+tokens.json
+tokens.json.bak*
+*.token
+!*.token.esempio
+ch.isan.sveglia.plist
+com.apple.wifi.plist*
+id_*
+!id_*.SEGNAPOSTO
+*.pem
+*.key
+# Build e pacchetti
+.theos/
+packages/
+*.deb
+*.tgz
+*.tar
+*.tar.gz
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+!hub-luci/data-esempio/secrets/tokens.json

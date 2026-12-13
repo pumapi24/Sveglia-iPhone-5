@@ -1,0 +1,1 @@
+[ "$(ssh iphone5 'cat /tmp/sveglia.deb' | sha256sum | cut -c1-64)" = "$(sha256sum < ~/sveglia.deb | cut -c1-64)" ] && echo 'INTEGRO' || echo 'ROTTO: ricopia il file'

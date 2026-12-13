@@ -1,0 +1,19 @@
+PASS etichette: Pioggia, Mare, Rumore bianco, Radio Swiss Classic, Ambient Sleeping Pill
+PASS Rai Radio 3 non e' piu' nell'elenco
+PASS file: pioggia, mare, rumore
+PASS percorsi radio: /radio/swissclassic, /radio/asp
+PASS isRadio: solo 3 e 4
+PASS una voce di percorso per ogni radio
+PASS preferenza 0 schema 1 -> 0 (atteso 0): vecchio schema, suoni invariati
+PASS preferenza 1 schema 1 -> 1 (atteso 1): vecchio schema, suoni invariati
+PASS preferenza 2 schema 1 -> 2 (atteso 2): vecchio schema, suoni invariati
+PASS preferenza 3 schema 1 -> 3 (atteso 3): vecchio schema, Swiss Classic resta
+PASS preferenza 4 schema 1 -> 3 (atteso 3): vecchio schema, Rai Radio 3 -> Radio Swiss Classic
+PASS preferenza 4 schema 0 -> 3 (atteso 3): schema assente (1.1.0-1.1.2), Rai Radio 3 -> Radio Swiss Classic
+PASS preferenza 4 schema 2 -> 4 (atteso 4): schema nuovo: 4 = Ambient Sleeping Pill, resta
+PASS preferenza 3 schema 2 -> 3 (atteso 3): schema nuovo: Swiss Classic
+PASS preferenza 0 schema 2 -> 0 (atteso 0): schema nuovo: pioggia
+PASS preferenza 7 schema 1 -> 0 (atteso 0): fuori elenco -> 0
+PASS preferenza -3 schema 2 -> 0 (atteso 0): negativo -> 0
+PASS preferenza 99 schema 2 -> 0 (atteso 0): fuori elenco, schema nuovo -> 0
+18 passati, 0 falliti

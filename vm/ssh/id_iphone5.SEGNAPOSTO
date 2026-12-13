@@ -1,0 +1,2 @@
+[CHIAVE_SSH]
+# La chiave privata vera resta solo sulla VM (~/.ssh/id_iphone5). Non va mai nel repo.

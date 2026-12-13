@@ -1,0 +1,106 @@
+INSTALLAZIONE DALLA VM UBUNTU - Sveglia 1.0.7
+(iPhone collegato via USB, iproxy 6022->22 attivo, alias "ssh iphone5")
+Copia prima sveglia.deb nella cartella home della VM (~/sveglia.deb; pesa 4 MB per i 6 suoni delle sveglie). Un comando per riga.
+La password di root dell'iPhone viene chiesta a ogni comando.
+Se sull'iPhone c'e' gia' la 1.0.0, 1.0.1, 1.0.2, 1.0.3, 1.0.4, 1.0.5 o 1.0.6, i comandi 1-3 la aggiornano (il token resta).
+Sull'iPhone i comandi usano solo cat, rm, mv, chown, chmod, ls, dpkg, su, killall:
+i controlli (sha256sum, grep, cut) girano nella VM.
+
+0) controlla il file nella VM: deve stampare 34d0976e1cd3f775c73626a8ca10e658534267930c08d97b6c63b3784f8661f1  (4022554 byte)
+sha256sum ~/sveglia.deb
+
+1) copia il pacchetto sull'iPhone
+ssh iphone5 'cat > /tmp/sveglia.deb' < ~/sveglia.deb
+
+2) controlla che la copia sull'iPhone sia intatta: la VM la rilegge e la confronta. Deve stampare INTEGRO.
+   Se stampa ROTTO, rifai il punto 1.
+[ "$(ssh iphone5 'cat /tmp/sveglia.deb' | sha256sum | cut -c1-64)" = "$(sha256sum < ~/sveglia.deb | cut -c1-64)" ] && echo 'INTEGRO' || echo 'ROTTO: ricopia il file'
+
+3) installa e aggiorna le icone; il file in /tmp viene cancellato anche se qualcosa va storto
+ssh iphone5 'dpkg -i /tmp/sveglia.deb && su mobile -c /usr/bin/uicache; s=$?; rm -f /tmp/sveglia.deb; exit $s'
+
+   Se "su mobile" da' errore, l'app e' installata lo stesso: aggiorna le icone cosi'
+ssh iphone5 '/usr/bin/uicache'
+
+4) TOKEN, senza digitarlo sull'iPhone (una volta sola; NON serve se il file token e' ancora sull'iPhone
+   dalla volta scorsa: dalla 1.0.3 l'app lo importa da sola all'apertura).
+   Scrive "Token: ", tu incolli o digiti il token (non si vede) e premi Invio;
+   poi ssh chiede la password dell'iPhone. Deve comparire OK.
+read -rsp 'Token: ' T; echo; if [ -n "$T" ]; then printf '%s' "$T" | ssh iphone5 'umask 077; F=/var/mobile/Library/Preferences/ch.isan.sveglia.token; cat > "$F.tmp" && chown 501:501 "$F.tmp" && chmod 600 "$F.tmp" && mv -f "$F.tmp" "$F" && echo OK'; else echo 'Token vuoto: niente inviato'; fi; unset T
+
+   Poi apri l'app Sveglia (se e' gia' aperta basta aspettare 5 secondi).
+   Deve comparire in verde «Token importato» e in alto a sinistra «hub collegato».
+
+Controllo installazione: deve mostrare "Status: install ok installed", "Version: 1.0.7" e la cartella Sveglia.app
+ssh iphone5 'dpkg -s ch.isan.sveglia; ls -d /Applications/Sveglia.app' 2>&1 | grep -E '^(Status|Version):|Sveglia.app'
+
+Diagnosi token: dopo l'import il file .token NON deve piu' esserci ("No such file"), il .plist si'.
+L'ultima riga deve dire "No such file" (se mostra un percorso, avvisa Tecnosan).
+ssh iphone5 'ls -l /var/mobile/Library/Preferences/ch.isan.sveglia.token /var/mobile/Library/Preferences/ch.isan.sveglia.plist; ls -d /var/mobile/Containers/Data/Application/*/Library/Preferences/ch.isan.sveglia.plist' 2>&1
+
+Se l'app dice «il file non si cancella»
+ssh iphone5 'rm -f /var/mobile/Library/Preferences/ch.isan.sveglia.token'
+
+SVEGLIE (novita' 1.0.5) - cosa controllare sul telefono dopo l'installazione
+a) i file audio ci sono: deve stampare 7 (6 suoni + sveglia_silenzio.wav, il suono muto di mantenimento della 1.0.7)
+ssh iphone5 'ls -l /Applications/Sveglia.app' 2>&1 | grep -c 'sveglia_.*wav'
+b) Impostazioni di iOS -> Notifiche: deve comparire «Sveglia» e le notifiche devono essere consentite.
+   Per le app in /Applications, di solito, iOS NON mostra la finestrella «Consenti notifiche»: il permesso arriva dal file
+   Info.plist dell'app (chiave SBAppUsesLocalNotifications; da segnalazioni su iOS 12-14, NON verificato su iOS 10.3.4). Se compare la finestrella, tocca «Consenti».
+   Se «Sveglia» non compare nell'elenco, aggiorna le icone (punto 3) e, solo se serve, riavvia la schermata di iOS
+   (chiude tutte le app; poi riapri Sveglia):
+ssh iphone5 'killall -9 SpringBoard'
+c) prova con l'app APERTA: Impostazioni (ingranaggio) -> Sveglie -> Aggiungi sveglia, scegli un'ora tra 2 minuti, Salva.
+   All'ora deve comparire la schermata intera con «Posticipa 9 min» e «Stop» e il suono deve ripetersi (anche con
+   l'interruttore del silenzioso attivo; il volume e' quello del telefono).
+d) prova con l'app CHIUSA: salva una sveglia tra 2 minuti, tasto Home, chiudi Sveglia dal selettore delle app.
+   All'ora deve comparire la notifica «Sveglia» con il suono (max 20 s; la notifica segue l'interruttore del
+   silenzioso e il volume). Se il suono e' quello normale di iOS e non il nostro, dillo a Tecnosan.
+   Toccando la notifica entro 5 minuti l'app si apre e la sveglia suona con i tasti Posticipa/Stop.
+e) VOLUME SVEGLIA (novita' 1.0.6): Impostazioni (ingranaggio) -> Sveglie: in alto c'e' il cursore «Volume sveglia»
+   (predefinito 80%, minimo 20%) e il tasto «Prova volume».
+   - Metti il volume del telefono quasi a zero con i tasti laterali, poi tocca «Prova volume»: deve suonare per ~5 secondi
+     a volume crescente e poi il volume del telefono deve tornare quello di prima (guarda la barra del volume o premi
+     un tasto laterale per vederlo). Sotto il cursore compare «Volume del telefono regolato con: AVSystemController»
+     (metodo principale) oppure «... con: MPVolumeView» (ripiego). Se compare «Non riesco a cambiare il volume del telefono»,
+     dillo a Tecnosan: la sveglia suona lo stesso, ma con il volume del telefono (con una salita fatta dall'app).
+   - Prova vera: volume del telefono basso, sveglia a +2 minuti con l'app aperta: il volume deve salire in ~10 secondi
+     fino al livello scelto; «Stop» e «Posticipa 9 min» lo rimettono com'era; al nuovo squillo risale.
+   - Se compare il riquadro grigio del volume di iOS durante la salita, e' normale (puo' succedere): non e' un errore.
+   - Se l'app viene chiusa mentre suona, al lancio successivo il volume viene rimesso da solo.
+f) SVEGLIA IN SECONDO PIANO (novita' 1.0.7). Con almeno una sveglia accesa l'app tiene un suono MUTO in ripetizione
+   (UIBackgroundModes = audio) per restare viva anche con lo schermo spento. Con tutte le sveglie spente il suono muto si ferma.
+   Prima prova: apri Sveglia, accendi una sveglia, tasto Home (NON chiudere l'app dal selettore), schermo spento.
+   - la musica di altre app (se c'e') continua a suonare normalmente mentre l'app e' in attesa (il suono muto si mescola);
+   - sveglia a +2 minuti con volume del telefono basso: all'ora il telefono deve suonare PER CONTO DELL'APP (non la notifica):
+     volume che sale in ~10 secondi fino a «Volume sveglia», anche con l'interruttore del silenzioso; contemporaneamente
+     sul blocco schermo compare un banner MUTO «Sveglia 06:30: tocca per fermarla». Deve esserci UN SOLO suono (nessuna
+     notifica col suono sopra);
+   - per fermarla: tocca il banner (l'app si apre sulla schermata con «Posticipa 9 min» e «Stop»), oppure tieni premuto/scorri
+     il banner e scegli «Stop» o «Posticipa 9 min» senza aprire l'app, oppure apri l'app dall'icona. Dopo Stop il volume
+     del telefono torna com'era e il banner sparisce. Dopo «Posticipa 9 min» deve risuonare 9 minuti dopo, di nuovo in proprio;
+   - se NON compare alcun suono dell'app ma arriva la notifica col suono: l'audio in secondo piano non ha funzionato
+     (l'app e' stata sospesa): dillo a Tecnosan con l'ora esatta;
+   - una sveglia con giorni deve suonare di nuovo la settimana dopo (anche dopo una suoneria in secondo piano);
+   - telefonata/Siri: chiama il telefono (o attiva Siri) quando l'app e' in attesa: a fine chiamata il suono muto deve ripartire
+     (la sveglia dopo deve suonare ancora in proprio) e, se arriva durante una suoneria, la suoneria deve riprendere
+     dopo la chiamata (se non l'hai fermata);
+   - chiudi l'app dal selettore (scorri verso l'alto): il suono muto si ferma e resta SOLO la notifica col suono (max 20 s,
+     segue silenzioso e volume): e' il comportamento di prima, come ultima rete;
+   - batteria: lascia il telefono in carica; guarda, dopo una notte con il caricatore e una senza, quanto consuma.
+
+TOGLIERE L'APP (rollback): toglie l'app, il token e le impostazioni, poi aggiorna le icone
+ssh iphone5 'dpkg -r ch.isan.sveglia; s=$?; P=/var/mobile/Library/Preferences; rm -f $P/ch.isan.sveglia.plist $P/ch.isan.sveglia.token $P/ch.isan.sveglia.token.tmp; killall cfprefsd 2>/dev/null; su mobile -c /usr/bin/uicache; exit $s'
+
+Controllo dopo il rollback: deve stampare 4 (= app, impostazioni e token spariti, pacchetto non installato)
+ssh iphone5 'ls -d /Applications/Sveglia.app /var/mobile/Library/Preferences/ch.isan.sveglia.plist /var/mobile/Library/Preferences/ch.isan.sveglia.token; dpkg -s ch.isan.sveglia' 2>&1 | grep -c -E 'No such file|not installed'
+
+SE L'APP SI CHIUDE SUBITO ALL'AVVIO (solo in quel caso): versione di ripiego con la firma della 1.0.1.
+Copia fallback/sveglia-1.0.7-platform.deb nella VM come ~/sveglia.deb e rifai i punti 0-3
+(al punto 0 deve stampare 9d2b786e8df758abe3227545f6e4fed8b4b9bc2f8d6c12bf9b2b14dc9479b955; il punto 2 controlla da solo il file che hai copiato).
+
+=== 1.1 (dopo il via di Revisan) ===
+Nella VM: bash ~/sveglia11-debs/install_1.1_vm.sh
+ (controlla sha256/md5, copia e verifica sul telefono, dpkg -i in ordine, uicache, respring). Poi riaprire Sveglia.
+Ritorno indietro: comandi ROLLBACK in fondo allo script (anche se SpringBoard non partisse: ssh funziona lo stesso).
+Hub 0.3.0 su [HOST_HUB] (come [UTENTE], senza sudo): copiare i sorgenti in /srv/compose/hub-luci e bash deploy/avvia.sh.

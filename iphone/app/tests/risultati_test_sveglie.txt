@@ -1,0 +1,203 @@
+PASS alarm_tests.m compila senza avvisi 
+PASS fuso Europe/Zurich disponibile
+PASS 2026-12-04 e' venerdi' (4)
+PASS 1970-01-01 e' giovedi' (3)
+PASS lunedi' = 0, domenica = 6
+PASS giorno negativo (1969-12-31, mercoledi') = 2
+PASS data civile 2028-02-29 (bisestile) ricostruita
+PASS prossima: lun-ven 06:30 da ven 07:00 (salta il weekend) -> 2026-12-07 06:30:00
+PASS prossima: lun-ven 06:30 da ven 05:00 (oggi) -> 2026-12-04 06:30:00
+PASS prossima: tutti i giorni 06:30 da 06:30:00 esatto (strettamente dopo) -> 2026-12-05 06:30:00
+PASS prossima: tutti i giorni 06:30 da 06:29:59 -> 2026-12-04 06:30:00
+PASS prossima: solo domenica 23:59 da dom 23:59:30 (stessa domenica passata) -> 2026-12-13 23:59:00
+PASS prossima: solo mercoledi' 06:00 da mer 06:00:01 (dopo 7 giorni) -> 2026-12-16 06:00:00
+PASS prossima: 00:05 ogni giorno da 23:59 (oltre la mezzanotte) -> 2026-12-05 00:05:00
+PASS prossima: 00:05 ogni giorno da 31/12 23:59 (cambio anno) -> 2027-01-01 00:05:00
+PASS prossima: 23:59 ogni giorno da 28/2/2028 23:59:30 (anno bisestile) -> 2028-02-29 23:59:00
+PASS prossima: una volta 06:30 da 07:00 (domani) -> 2026-12-05 06:30:00
+PASS prossima: una volta 06:30 da 05:00 (oggi) -> 2026-12-04 06:30:00
+PASS prossima: spenta -> nil
+PASS prossima: DST marzo: 02:30 (non esiste) -> 03:30 del 28/3 -> 2027-03-28 03:30:00
+PASS prossima: DST marzo: 06:30 del 28/3 e' ora estiva -> 2027-03-28 06:30:00
+PASS DST marzo: 06:30 = 04:30 UTC (scarto estivo)
+PASS DST marzo: da 06:30 di sabato a 06:30 di domenica passano 23 ore
+PASS DST marzo: poi di nuovo 24 ore
+PASS prossima: DST ottobre: 02:30 esiste due volte -> la prima (CEST) -> 2027-10-31 02:30:00
+PASS DST ottobre: e' la prima occorrenza (00:30 UTC)
+PASS DST ottobre: da 06:30 di sabato a 06:30 di domenica passano 25 ore
+PASS prossima: DST ottobre: dopo la prima 02:30 la seconda NON suona (prossima = 1/11) -> 2027-11-01 02:30:00
+PASS prossima: DST: sveglia 03:00 il giorno del cambio d'ottobre -> 2027-10-31 03:00:00
+PASS salvataggio: dati identici dopo la rilettura
+PASS salvataggio: solo tipi da property list (round-trip XML)
+PASS al massimo 4 sveglie (6 salvate -> 4)
+PASS dati rovinati o fuori scala scartati (25:00, testo, tipo sbagliato)
+PASS nessun dato = nessuna sveglia
+PASS permesso notifiche: all'inizio non ancora chiesto
+PASS permesso notifiche: 'chiesto' si ricorda
+PASS motore: di sera non suona
+PASS motore: 06:29:59 non suona
+PASS motore: 06:30:00 suona (ora, minuto, suono giusti)
+PASS motore: nessun secondo squillo per la stessa ora
+PASS motore: il giorno dopo suona di nuovo
+PASS ritardo: controllo a 06:30:07 (timer in ritardo) suona
+PASS ritardo: app tornata dopo 4 min 59 s suona ancora
+PASS ritardo: dopo 5 min 1 s e' PERSA, non suona
+PASS ritardo: messaggio 'Sveglia delle 06:30 persa' una sola volta
+PASS ritardo: la persa non suona piu' dopo
+PASS ritardo: ma il giorno dopo suona regolarmente
+PASS app ferma 15 giorni: all'avvio alle 06:31 suona l'ultima, una sola volta
+PASS app ferma 15 giorni: nessuna raffica di suonerie arretrate
+PASS accesa alle 06:31 per le 06:30: non suona subito e non segna 'persa'
+PASS solo lunedi': sabato e domenica non suona
+PASS solo lunedi': lunedi' suona
+PASS due sveglie alla stessa ora: un solo squillo, nessuna ripetizione
+PASS orologio spostato indietro di un giorno: non suona di colpo
+PASS orologio spostato indietro: poi suona all'ora giusta
+PASS una volta: prima dell'ora non suona
+PASS una volta: all'ora suona
+PASS una volta: dopo aver suonato si spegne da sola (salvato)
+PASS una volta: il giorno dopo non suona
+PASS una volta persa (app aperta alle 07:00): non suona, si spegne, avviso
+PASS una volta accesa alle 06:45 per le 06:30: vale per domani
+PASS posticipa: 9 minuti esatti (06:39:20)
+PASS posticipa: 06:39:19 ancora zitta
+PASS posticipa: sopravvive al riavvio (prossima = posticipo)
+PASS posticipa: dopo 9 minuti suona di nuovo, stesso suono
+PASS posticipa: una sola volta
+PASS posticipa di nuovo: altri 9 minuti
+PASS Stop cancella il posticipo
+PASS posticipo scaduto da 50 minuti: persa, non suona
+PASS una volta sola + Posticipa: suona dopo 9 minuti anche se la sveglia si e' gia' spenta
+PASS etichetta: Sveglia: mar 06:30
+PASS etichetta: Sveglia: oggi 06:30
+PASS etichetta: Sveglia: domani 06:30
+PASS etichetta: Posticipata: 06:39
+PASS etichetta: Nessuna sveglia
+PASS nessuna sveglia attiva -> nessuna prossima
+PASS notifiche: 5 (lun-ven) + 1 (una volta) + 2 (sab, dom) = 8 (sono 8)
+PASS notifiche: identificatori tutti diversi
+PASS notifiche: lun-ven = giorni iOS 2..6, ripetute ogni settimana, 06:30, suono 'alba'
+PASS notifiche: sab = 7, dom = 1 (numerazione gregoriana di iOS)
+PASS notifiche: una volta sola = non ripetuta, 5/12/2026 07:15, suono marimba
+PASS notifiche: la sveglia spenta non genera nulla
+PASS notifiche: il posticipo aggiunge una notifica con lo stesso suono, 9 minuti dopo
+PASS notifiche: un posticipo gia' passato non viene programmato
+PASS notifiche: caso peggiore 4 x 7 + 1 = 29 <= 64
+PASS notifiche: anche con dati anomali mai oltre 64
+PASS finto centro: spengo la sveglia 1 -> sparisce subito dall'elenco (restano 3)
+PASS volume: predefinito 80%
+PASS volume: salvato e riletto (0,55)
+PASS volume: persiste (nuova istanza sullo stesso archivio)
+PASS volume: sopra 1 -> 1
+PASS volume: sotto 0 -> 0
+PASS volume: valore non numerico -> predefinito
+PASS volume: valore salvato fuori scala (7) -> 1
+PASS volume: NaN -> predefinito
+PASS volume: clamp 0...1
+PASS volume salvato: niente in sospeso all'inizio
+PASS volume salvato: scritto
+PASS volume salvato: cancellato
+PASS volume salvato: valore fuori scala ignorato
+PASS volume: chiave sveglie.volume.v1 in NSUserDefaults
+PASS salita: all'inizio 15% del livello (0,12)
+PASS salita: a meta' lineare
+PASS salita: dopo 10 s resta al livello
+PASS salita: tempo negativo -> inizio
+PASS salita: durata 0 -> subito il livello
+PASS salita: livello > 1 limitato a 1
+PASS salita: sempre crescente e mai sopra il livello
+PASS suona: salva il volume (0,3) e parte dal 15% del livello 80% (0,12), anche se il volume era piu' alto del punto di partenza
+PASS suona: a 5 s il volume sale
+PASS suona: a 10 s raggiunge il livello 80%
+PASS Stop: rimette 0,3 e cancella il salvataggio
+PASS con volume di sistema 100% il livello sveglia e' 80% (assoluto) e si salva 100%
+PASS ... e si rimette 100%
+PASS con volume di sistema 0 sale a 80% e il salvato e' 0 (non si confonde con 'nessun salvataggio')
+PASS ... e si rimette 0
+PASS posticipo: la seconda suoneria salva il volume di allora (0,2)
+PASS posticipo: rimesso 0,2
+PASS nuovo begin con salvataggio in sospeso: resta il volume originale (0,35), non quello alzato
+PASS ... rimesso 0,35
+PASS restore senza suoneria: non scrive nulla
+PASS se il Volume sveglia cambia durante la salita, il tick usa il valore nuovo
+PASS scrittura impossibile: begin torna NO, niente salvataggio, volume intatto (l'app ripiega sul player)
+PASS scrittura impossibile: restore non fa danni
+PASS lettura impossibile: alza lo stesso, ma non puo' rimettere (nessun salvataggio)
+PASS lettura impossibile: restore non inventa un valore
+PASS lancio dopo chiusura con volume alzato: rimesso 0,3
+PASS lancio: se l'utente ha gia' abbassato a mano (0,1 <= salvato), non si tocca
+PASS lancio senza nulla in sospeso: nessuna scrittura
+PASS keep-alive: nessuna sveglia -> spento
+PASS keep-alive: sveglie tutte spente -> spento
+PASS keep-alive: una sveglia accesa -> acceso
+PASS keep-alive: anche una sola 'una volta sola' accesa -> acceso
+PASS keep-alive: sveglie spente ma posticipo in attesa -> acceso
+PASS keep-alive: posticipo scaduto da 200 s (ancora recuperabile) -> acceso
+PASS keep-alive: posticipo scaduto da 400 s -> spento
+PASS keep-alive: posticipo malformato -> spento
+PASS keep-alive: abilita -> acceso, disabilita -> spento, elimina -> spento
+PASS keep-alive: la sveglia una volta sola scatta e si spegne -> keep-alive spento
+PASS keep-alive: ... ma con il posticipo salvato resta acceso
+PASS keep-alive: Stop (posticipo cancellato) -> spento
+PASS armare: a 5 s dall'ora, keep-alive sano -> si'
+PASS armare: a 0,2 s dall'ora -> si'
+PASS armare: a 6 s -> ancora no
+PASS armare: keep-alive NON sano (es. interruzione) -> no: la notifica col suono resta com'e'
+PASS armare: ora gia' passata -> no
+PASS armare: gia' armata per la stessa ora -> no
+PASS armare: armata per ieri -> si' per oggi
+PASS armare: nessuna prossima sveglia -> no
+PASS piano armato: senza armamento e' il piano normale (5 voci), la rete non compare da sola
+PASS piano armato: lunedi' perde la ripetizione col suono (4 giorni + continuazione + muta + rete = 7 voci)
+PASS piano armato: continuazione col suono lunedi' 14/12 06:30, non ripetuta
+PASS piano armato: notifica muta alle 06:30 di lunedi'
+PASS piano armato: rete di sicurezza col suono a ora + 60 s (trigger a intervallo)
+PASS piano armato: alle 06:30 di lunedi' nessuna notifica col suono (0) e una muta (1)
+PASS piano normale: una notifica col suono alle 06:30 di lunedi'
+PASS dopo la suoneria: ripetizione settimanale di lunedi' ripristinata (5 voci, nessuna rete/muta)
+PASS piano armato: una volta sola -> niente notifica col suono a ora, solo muta + rete
+PASS piano armato: sveglia spenta nel frattempo -> nessuna voce (neanche la rete)
+PASS piano armato: posticipo -> muta + rete, niente notifica col suono a ora
+PASS piano armato: la rete del posticipo usa il suono del posticipo
+PASS piano armato: due sveglie alla stessa ora -> 2 mute, 2 continuazioni, UNA rete
+PASS piano armato: ora che non corrisponde a nessuna sveglia -> piano normale
+PASS piano armato: caso peggiore 34 voci <= 64
+PASS piano armato: la continuazione attraversa l'ora legale (28/3/2027 06:30 CEST)
+PASS linea del tempo: a -30 s non si arma
+PASS linea del tempo: a -5 s si arma, rete a +60 s
+PASS linea del tempo: il controllo successivo non riarma
+PASS linea del tempo: il suono parte a +0,2 s -> rete spostata a +60,2 s
+PASS linea del tempo: a +10 s la rete non si sposta (meno di 20 s)
+PASS linea del tempo: a +21 s la rete si sposta a +81 s
+PASS linea del tempo: a +45 s di nuovo (+105 s): finche' l'app e' viva la rete non scatta mai
+PASS linea del tempo: Stop/Posticipa -> tutto azzerato (rete cancellata dal piano normale)
+PASS app uccisa mentre suona: la notifica col suono arriva al piu' 60 s dopo l'ultimo battito (qui +85 s)
+PASS suono non parte: la notifica col suono arriva dopo 3 s e non viene piu' spostata
+PASS armata e poi niente: dopo 5 s dall'ora lo stato scade (la rete resta nel piano e fa il suo)
+PASS suono partito senza armamento: segnalato (piano da rifare) e armato ora
+PASS posticipo: la nuova occorrenza (+9 min) si arma di nuovo
+PASS interruzione: inizio -> nessuna azione, stato 'interrotto'
+PASS interruzione: fine con solo keep-alive -> riparte il keep-alive
+PASS interruzione durante una suoneria vera: a fine interruzione riparte la suoneria (e il keep-alive)
+PASS suoneria fermata durante l'interruzione: NON riparte
+PASS interruzione senza sveglie accese e senza suoneria: niente da riprendere
+PASS suoneria del una-volta-sola (keep-alive spento): riparte lo stesso
+PASS reset dei servizi multimediali: si ricrea tutto e riparte il keep-alive
+PASS reset durante la suoneria: si ricrea e riparte la suoneria
+PASS reset senza nulla di attivo: solo si ricrea
+PASS cambio uscita (cuffie staccate): riparte tutto
+PASS cambio uscita: nuovo dispositivo / risveglio / nessuna uscita -> si riprende
+PASS cambio di categoria (lo facciamo noi): ignorato -> nessun ciclo
+PASS altri motivi (configurazione, sconosciuto, override): nessuna azione
+PASS cambio uscita durante un'interruzione: aspetta la fine dell'interruzione
+PASS doppia fine interruzione: sicura (ripete le azioni, nessun danno)
+
+192/192 prove superate
+PASS alarm_cli.m compila senza avvisi 
+PASS prossima suoneria app == zoneinfo su 7000 casi (4000 vicino ai cambi d'ora) []
+PASS 2027-03-28 02:30 inesistente -> 01:30 UTC (03:30 CEST) 
+PASS 2027-10-31 02:30 doppia -> prima volta (00:30 UTC) 
+PASS 2027-03-28 06:30 CEST = 04:30 UTC 
+PASS 2027-10-31 06:30 CET = 05:30 UTC 
+
+199/199 prove superate

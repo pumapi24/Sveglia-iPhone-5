@@ -1,0 +1,1 @@
+ssh iphone5 'dpkg -s ch.isan.sveglia; ls -d /Applications/Sveglia.app' 2>&1 | grep -E '^(Status|Version):|Sveglia.app'

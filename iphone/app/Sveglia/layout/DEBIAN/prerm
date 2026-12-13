@@ -1,0 +1,8 @@
+#!/bin/sh
+# Sveglia: prima di togliere il pacchetto chiudo l'app (cosi' non riscrive le preferenze).
+case "$1" in
+    remove|deconfigure)
+        killall Sveglia 2>/dev/null || true
+        ;;
+esac
+exit 0

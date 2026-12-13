@@ -1,0 +1,52 @@
+# hub-luci - tutto vive in /srv/compose/hub-luci (codice) e /srv/data/hub-luci (dati e segreti).
+# Per rimuoverlo del tutto: vedi README, sezione "Rimozione".
+#
+# Utente: HUB_UID/HUB_GID arrivano da .env (deploy/avvia.sh scrive id -u e id -g di [UTENTE],
+# oggi 1001:1001). Coincide con USER 1001:1001 nel Dockerfile e con il proprietario di /srv/data/hub-luci.
+x-sicurezza: &sicurezza
+  image: hub-luci:local
+  user: "${HUB_UID:?esegui deploy/avvia.sh}:${HUB_GID:?esegui deploy/avvia.sh}"
+  # host network: il traffico entra dalla catena INPUT di nftables (regole hotspot_in e tailscale0 gia' presenti).
+  # Con la rete bridge di Docker i pacchetti passerebbero da FORWARD, dove la regola "iifname wlp1s0 drop" blocca l'hotspot.
+  network_mode: host
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 64
+  mem_limit: 128m
+  tmpfs: ["/tmp:size=8m,noexec,nosuid,nodev"]
+
+services:
+  hub-luci:
+    <<: *sicurezza
+    build: .
+    container_name: hub-luci
+    init: true
+    restart: unless-stopped
+    environment:
+      HUB_BIND: "10.77.0.1,[IP_TAILSCALE_HUB]"   # hotspot iPhone + Tailscale. MAI 0.0.0.0 (il programma lo rifiuta)
+      HUB_PORT: "8077"
+      TZ: Europe/Zurich
+      # default nel codice: 10.77.0.10/32 (iPhone) e [IP_TAILSCALE_PC]/32 ([HOST_PC]). Per aggiungerne altri: config.json o HUB_ALLOWED_NETS.
+    volumes:
+      - /srv/data/hub-luci:/data:ro            # il server legge soltanto
+    healthcheck:
+      test: ["CMD", "python", "-m", "hubluci", "health"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "3"}
+
+  # Strumento di amministrazione (token, pairing, Tuya). Parte solo quando lo chiami:
+  #   docker compose run --rm admin token add iphone --scope sveglia
+  admin:
+    <<: *sicurezza
+    profiles: ["admin"]
+    restart: "no"
+    environment:
+      HUB_BIND: "10.77.0.1,[IP_TAILSCALE_HUB]"
+      TZ: Europe/Zurich
+    volumes:
+      - /srv/data/hub-luci:/data:rw

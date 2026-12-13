@@ -1,0 +1,1 @@
+ssh iphone5 'dpkg -i /tmp/sveglia.deb && su mobile -c /usr/bin/uicache; s=$?; rm -f /tmp/sveglia.deb; exit $s'

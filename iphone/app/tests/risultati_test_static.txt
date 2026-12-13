@@ -1,0 +1,142 @@
+PASS sessione: allowsCellularAccess = NO 
+PASS sessione con delegate (per i redirect) 
+PASS redirect: willPerformHTTPRedirection chiama solo completionHandler(nil) 
+PASS whitelist controllata PRIMA di aggiungere il Bearer 
+PASS il Bearer viene aggiunto in un solo punto 
+PASS impostazioni: indirizzo rifiutato -> niente salvato 
+PASS sveglia.deb: ATS = solo NSAllowsArbitraryLoads (niente LocalNetworking/ExceptionDomains) {'NSAllowsArbitraryLoads': True}
+PASS sveglia.deb: versione 1.1.3 (12) 
+PASS fallback/sveglia-1.1.3-platform.deb: ATS = solo NSAllowsArbitraryLoads (niente LocalNetworking/ExceptionDomains) {'NSAllowsArbitraryLoads': True}
+PASS fallback/sveglia-1.1.3-platform.deb: versione 1.1.3 (12) 
+PASS SVVersion legge CFBundleShortVersionString dal bundle a runtime 
+PASS nessuna stringa di versione scritta nel codice (commenti esclusi) []
+PASS impostazioni: l'etichetta usa [SVVersion currentLabel] 
+PASS etichetta sulla riga del titolo (y 20-36), colonna destra libera fino a y=46: nessuna sovrapposizione 
+PASS etichetta versione: Info.plist del .deb -> "v1.1.3"
+PASS etichetta versione: Info.plist del .deb = v1.1.3 -> "v1.1.3"
+PASS etichetta versione: 1.0.4 -> "v1.0.4"
+PASS etichetta versione: 2.3 (altra versione, niente scritto nel codice) -> "v2.3"
+PASS etichetta versione: spazi intorno -> "v1.0.4"
+PASS etichetta versione: chiave mancante -> ""
+PASS etichetta versione: info nil -> ""
+PASS etichetta versione: vuota -> ""
+PASS etichetta versione: non stringa -> ""
+PASS etichetta versione: troppo lunga -> ""
+
+10/10 prove superate
+PASS audio: categoria Playback (suona anche col silenzioso), impostata da SVKeepAlive 
+PASS audio: nessun'altra categoria 
+PASS file del codice sveglia trovati: 28 
+PASS codice sveglie: nessun accesso alla rete (niente NSURL*, CFNetwork, stream, socket, http, SVHub) {}
+PASS notifiche: in primo piano willPresent -> Options None (niente doppio squillo) 
+PASS notifiche: delegato impostato in start, prima della riprogrammazione 
+PASS notifiche: si cancella tutto e poi si riprogramma (nessun residuo) 
+PASS notifiche: stesso file audio dell'app (SVP_SOUND) 
+PASS notifiche: anche il Posticipa programma una notifica 
+PASS modifica: salva ed elimina riprogrammano; permesso chiesto al primo salvataggio 
+PASS elenco: l'interruttore riprogramma e chiede il permesso 
+PASS orologio: Stop e Posticipa (ringEnded -> alarmsChanged) e ritorno in primo piano riprogrammano 
+PASS avvio: SVAlarmCenter start prima di mostrare la finestra 
+PASS il permesso NON si chiede al lancio 
+PASS suoneria: l'attenuazione notturna si toglie 
+PASS riga prossima sveglia: sopra il velo, attenuata di notte 
+PASS suoneria: ripetizione infinita fino a Stop/Posticipa 
+PASS Posticipa = 540 s (9 minuti) 
+PASS riga sveglia: x 292..464, prima della luna (x 470) 
+PASS riga sveglia: stessa fascia del pallino (y 16-36), frame come da codice 
+PASS riga sveglia: testo piu' largo 137 pt in 172 pt; testo piu' largo del pallino finisce a x=282 < 292 
+PASS 6 suoni distinti nel codice: sveglia_campanelli.wav, sveglia_bip.wav, sveglia_alba.wav, sveglia_campana.wav, sveglia_carillon.wav, sveglia_marimba.wav 
+PASS sveglia.deb: 6 suoni nel pacchetto, WAV PCM 16 bit mono, durata <= 30 s: campanelli 20s 640kB, bip 20s 640kB, alba 20s 640kB, campana 20s 640kB, carillon 20s 640kB, marimba 20s 640kB 
+PASS sveglia.deb: nessun altro file audio []
+PASS sveglia.deb: SBAppUsesLocalNotifications = true (app di sistema + notifiche) 
+PASS sveglia.deb: UIBackgroundModes = [audio] (solo audio) 
+PASS sveglia.deb: solo orizzontale 
+PASS fallback/sveglia-1.1.3-platform.deb: 6 suoni nel pacchetto, WAV PCM 16 bit mono, durata <= 30 s: campanelli 20s 640kB, bip 20s 640kB, alba 20s 640kB, campana 20s 640kB, carillon 20s 640kB, marimba 20s 640kB 
+PASS fallback/sveglia-1.1.3-platform.deb: nessun altro file audio []
+PASS fallback/sveglia-1.1.3-platform.deb: SBAppUsesLocalNotifications = true (app di sistema + notifiche) 
+PASS fallback/sveglia-1.1.3-platform.deb: UIBackgroundModes = [audio] (solo audio) 
+PASS fallback/sveglia-1.1.3-platform.deb: solo orizzontale 
+PASS volume: AVSystemController cercato a runtime (NSClassFromString + dlopen di Celestial) 
+PASS volume: nessuna intestazione privata importata 
+PASS volume: categoria reale @"Audio/Video" ("Audioplayer" non e' usata: non risulta reale) 
+PASS volume: classe nil e selettori protetti (respondsToSelector) 
+PASS volume: ripiego MPVolumeView (cursore, setValue, ValueChanged) 
+PASS volume: AVSystemController primario, MPVolumeView ripiego 
+PASS player: salita del volume e ripristino 
+PASS player: stop (Stop e Posticipa) rimette il volume 
+PASS player: volume rimesso anche in secondo piano e alla chiusura 
+PASS avvio: volume rimasto alzato -> rimesso al lancio 
+PASS anteprima dell'editor: non tocca il volume di sistema 
+PASS elenco: cursore Volume sveglia + Prova volume 
+PASS volume predefinito 0,8 
+PASS volume: nessun hack di audio in background 
+PASS sveglia.deb: Celestial NON e' collegato al build (solo dlopen), MediaPlayer si' 
+PASS sveglia.deb: codice del volume presente nel binario 
+PASS fallback/sveglia-1.1.3-platform.deb: Celestial NON e' collegato al build (solo dlopen), MediaPlayer si' 
+PASS fallback/sveglia-1.1.3-platform.deb: codice del volume presente nel binario 
+PASS keep-alive: categoria Playback con MixWithOthers 
+PASS keep-alive: la suoneria esce da MixWithOthers (enterRingMode), il mantenimento ci rientra 
+PASS keep-alive: AVAudioPlayer in ripetizione infinita sul file silenzioso 
+PASS player: nessun setCategory/setActive diretto (la sessione e' gestita solo da SVKeepAlive) 
+PASS player: entra/esce dalla modalita' suoneria 
+PASS keep-alive: ascolta interruzioni, reset dei servizi multimediali e cambio uscita 
+PASS keep-alive: decisioni dalla macchina a stati; la suoneria riparte solo se non e' stata fermata 
+PASS macchina a stati: il cambio di categoria (3) e' ignorato (niente cicli) 
+PASS keep-alive: nessuna riapertura rientrante 
+PASS centro: a ogni modifica delle sveglie il keep-alive si accende/spegne (anche al lancio e a Stop) 
+PASS avvio: start riprogramma e allinea il keep-alive 
+PASS timer in secondo piano: run loop principale, ripassa a ora cambiata/fuso/ora legale 
+PASS timer: battito periodico + timer esatto riarmato sulla prossima occorrenza 
+PASS armamento solo se il keep-alive e' sano 
+PASS notifica muta senza suono, con i tasti Stop e Posticipa 
+PASS primo piano: willPresent -> Options None (come prima) 
+PASS tasti della notifica collegati a Stop/Posticipa dell'orologio 
+PASS orologio: ringBegan / ringFailed all'avvio, ringEnded su Stop e Posticipa 
+PASS rete di sicurezza: si sposta in avanti sostituendo solo la sua notifica 
+PASS centro: durante la suoneria nessun rifacimento del piano (la rete non sparisce) 
+PASS player: in secondo piano la suoneria continua; il volume si rimette solo se il suono non gira 
+PASS sveglia.deb: sveglia_silenzio.wav presente (WAV PCM 16 bit mono, >= 1 s, solo +-1 LSB, non digitalmente nullo, < 50 kB) 
+PASS fallback/sveglia-1.1.3-platform.deb: sveglia_silenzio.wav presente (WAV PCM 16 bit mono, >= 1 s, solo +-1 LSB, non digitalmente nullo, < 50 kB) 
+PASS suoni nel pacchetto == quelli rigenerati da tools/make_sounds.py (sintetizzati, nessun campione) 
+PASS 1.1: percorsi ammessi = elenco chiuso ['/buongiorno', '/buongiorno.wav', '/camera', '/luce-soffusa', '/ora', '/radio/asp', '/radio/swissclassic', '/spegni-tutto', '/sveglia/stop', '/sveglie']
+PASS 1.1: il token si scrive in un solo punto (SVBearer) 
+PASS 1.1: send: controlla la whitelist PRIMA del token 
+PASS 1.1: le chiamate del mattino non fermano il controllo /ora (nessun SVPollGate) 
+PASS 1.1: buongiorno con ripiego (voce iOS; senza hub almeno l'ora) 
+PASS 1.1: una sveglia ferma subito il buongiorno 
+PASS 1.1: il buongiorno non parte mai sopra una sveglia 
+PASS 1.1: a fine buongiorno volume com'era e sessione al mantenimento 
+PASS 1.1: quando suona la sveglia si fermano suoni per dormire e voce 
+PASS 1.1: Stop: prima si chiude la suoneria (rete, notifiche), poi luce e voce 
+PASS 1.1: mantenimento = sveglie accese O suono per dormire 
+PASS 1.1: i suoni per dormire non toccano il volume di sistema 
+PASS sveglia.deb: suoni per dormire in /var (3 file WAV mono 22,05 kHz: rumore 40 s, pioggia e mare 30-45 s, 5611856 byte); app nella partizione di sistema 4966118 byte 
+PASS sveglia.deb: parte di sistema piccola (< 5 MB) 
+PASS fallback/sveglia-1.1.3-platform.deb: suoni per dormire in /var (3 file WAV mono 22,05 kHz: rumore 40 s, pioggia e mare 30-45 s, 5611856 byte); app nella partizione di sistema 4966182 byte 
+PASS fallback/sveglia-1.1.3-platform.deb: parte di sistema piccola (< 5 MB) 
+PASS 1.1.3: make_sleep_sounds.py non cambia nulla: rumore.wav rigenerato identico, pioggia e mare NON rigenerati 
+PASS 1.1.3: rumore bianco invariato rispetto alla 1.1.2 (sha 2d724e2b...) 
+PASS 1.1.3: pioggia e mare = i campioni scelti da [NOME] (sha 0c0084bd..., b4a03a48...) 
+PASS 1.1.3: make_sleep_sounds.py scrive solo rumore.wav 
+PASS 1.1.3: SUONI-FONTI.txt: fonti e licenza CC0 di pioggia e mare 
+PASS 1.1.3: fonte e licenza CC0 anche in LEGGIMI e README-TECNICO 
+PASS 1.1.3: i percorsi radio dell'elenco sono tutti nella whitelist di SVHubURL 
+PASS 1.1.3: elenco radio = Radio Swiss Classic + «Ambient Sleeping Pill»; niente Rai Radio 3 
+PASS 1.1.3: SVSleepPlayer usa SVSleepSources, senza Rai 
+PASS 1.1.3: la preferenza salvata si migra (schema): Rai Radio 3 -> Radio Swiss Classic 
+PASS 1.1: avviso Darwin inizio/fine squillo (tasti luci disattivi mentre suona) 
+PASS luci: durante lo squillo il tasto non si consuma e non si chiama il hub 
+PASS luci: solo /spegni-camera e /luce-soffusa (mai /spegni-tutto); il token non va nel log (5 NSLog) 
+PASS luci: gesti assegnati solo la prima volta e solo se liberi 
+PASS 1.1.2: ripiego iOS = stessa frase del hub 0.3.3 (ora della sveglia, «E ricordati di dare un'occhiata ai tuoi appuntamenti di oggi.», [NOME]) 
+PASS 1.1.1: il Posticipo manda al hub l'ora ORIGINALE (h, m) 
+PASS 1.1.1: all'inizio dello squillo l'app ricorda l'ora della sveglia 
+PASS sveglia.deb: 1.1.2 orientamento iniziale LandscapeLeft (primo), entrambi gli orizzontali supportati 
+PASS fallback/sveglia-1.1.3-platform.deb: 1.1.2 orientamento iniziale LandscapeLeft (primo), entrambi gli orizzontali supportati 
+PASS 1.1.2: SVClockViewController: rotazione ammessa tra i due orizzontali, preferito LandscapeLeft (volume in alto) 
+PASS 1.1.2: SVAlarmListViewController: rotazione ammessa tra i due orizzontali, preferito LandscapeLeft (volume in alto) 
+PASS 1.1.2: SVSettingsViewController: rotazione ammessa tra i due orizzontali, preferito LandscapeLeft (volume in alto) 
+PASS 1.1.2: SVSleepViewController: rotazione ammessa tra i due orizzontali, preferito LandscapeLeft (volume in alto) 
+PASS 1.1.2: SVAlarmEditorViewController: rotazione ammessa tra i due orizzontali, preferito LandscapeLeft (volume in alto) 
+
+138/138 prove superate

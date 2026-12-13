@@ -1,0 +1,42 @@
+#!/usr/sbin/nft -f
+# /etc/nftables.d/ospiti-tuya.nft  -  firewall della chiavetta Wi-Fi verso la rete OSPITI (solo per l'interruttore Tuya)
+# Tabella tutta sua (inet ospiti_tuya): non tocca inet [HOST_HUB], ne' Docker, ne' Tailscale. Nessun "flush ruleset".
+# Le tre catene guardano SOLO il traffico della chiavetta; tutto il resto passa come prima (policy accept).
+# Un "drop" qui e' definitivo, quindi vale anche se l'altra tabella (inet [HOST_HUB]) accetterebbe.
+# Per ricaricare dopo una modifica: sudo nft -f /etc/nftables.d/ospiti-tuya.nft  (sostituisce solo questa tabella)
+# Per togliere: sudo nft delete table inet ospiti_tuya
+
+define WLAN   = "[IF_OSPITI]"   # la chiavetta D-Link DWA-131
+define SWITCH = [IP_SWITCH_TUYA]         # l'interruttore Tuya sulla rete ospiti (se cambia, cambia solo qui)
+
+add table inet ospiti_tuya
+delete table inet ospiti_tuya
+table inet ospiti_tuya {
+
+  # INGRESSO: dalla rete ospiti a [HOST_HUB]. Passano solo le risposte a cio' che chiede [HOST_HUB]
+  # (+ la risposta DHCP). Niente ssh, niente 8077, niente ping verso [HOST_HUB].
+  chain input {
+    type filter hook input priority filter - 10; policy accept;
+    iifname $WLAN ct state established,related accept
+    iifname $WLAN udp sport 67 udp dport 68 accept
+    iifname $WLAN counter drop
+  }
+
+  # USCITA: da [HOST_HUB] alla rete ospiti. Solo TCP 6668 verso l'interruttore (+ ping all'interruttore
+  # per le prove, + richiesta DHCP). Il resto, IPv6 compreso, viene scartato.
+  # Non serve UDP 6666/6667: l'IP e' fisso, la ricerca automatica non si usa.
+  chain output {
+    type filter hook output priority filter - 10; policy accept;
+    oifname $WLAN ip daddr $SWITCH tcp dport 6668 accept
+    oifname $WLAN ip daddr $SWITCH icmp type echo-request accept
+    oifname $WLAN udp sport 68 udp dport 67 accept
+    oifname $WLAN counter drop
+  }
+
+  # INOLTRO: [HOST_HUB] non fa da ponte tra la rete ospiti e il resto (ip_forward e' attivo per l'exit node Tailscale).
+  chain forward {
+    type filter hook forward priority filter - 10; policy accept;
+    iifname $WLAN counter drop
+    oifname $WLAN counter drop
+  }
+}

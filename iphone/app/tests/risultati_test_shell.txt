@@ -1,0 +1,55 @@
+PASS parte iPhone di oneliner_install.txt         senza wc/tr/head/grep/cut/stat 
+PASS parte iPhone di oneliner_rollback.txt        senza wc/tr/head/grep/cut/stat 
+PASS parte iPhone di oneliner_integrity.txt       senza wc/tr/head/grep/cut/stat 
+PASS parte iPhone di oneliner_install_check.txt   senza wc/tr/head/grep/cut/stat 
+PASS parte iPhone di oneliner_rollback_check.txt  senza wc/tr/head/grep/cut/stat 
+PASS parte iPhone di oneliner_token_diag.txt      senza wc/tr/head/grep/cut/stat 
+PASS parte iPhone di vm_token_oneliner.txt        senza wc/tr/head/grep/cut/stat 
+PASS parte iPhone di oneliner_sound_check.txt     senza wc/tr/head/grep/cut/stat 
+PASS parte iPhone di oneliner_respring.txt        senza wc/tr/head/grep/cut/stat 
+PASS prerm senza strumenti mancanti 
+PASS postrm senza strumenti mancanti 
+PASS [sh] integrita' file giusto 'INTEGRO'
+PASS [sh] integrita' 1 byte cambiato (stessa dimensione) -> ROTTO 
+PASS [sh] integrita' file mancante -> ROTTO 
+PASS [sh] installazione, tutto ok: exit=0, .deb cancellato=True 
+PASS [sh] controllo installazione 'Status: install ok installed\nVersion: 1.0.7\n/tmp/tmpddgymqh0/phone/Applications/Sveglia.app'
+PASS [sh] installazione, uicache fallisce: exit=1, .deb cancellato=True 
+PASS [sh] installazione, dpkg fallisce: exit=2, .deb cancellato=True 
+PASS [sh] import token con soli strumenti iPhone (501, 600, token mai stampato) 
+PASS [sh] diagnosi token: mostra il file 0600 
+PASS [sh] rollback: file Sveglia via, altre preferenze intatte ['com.apple.altro.plist']
+PASS [sh] controllo rollback: prima 0, dopo 4 (4 = pulito) 
+PASS [sh] rollback con killall assente: non si blocca exit=0
+PASS [bash] integrita' file giusto 'INTEGRO'
+PASS [bash] integrita' 1 byte cambiato (stessa dimensione) -> ROTTO 
+PASS [bash] integrita' file mancante -> ROTTO 
+PASS [bash] installazione, tutto ok: exit=0, .deb cancellato=True 
+PASS [bash] controllo installazione 'Status: install ok installed\nVersion: 1.0.7\n/tmp/tmp5v5h_vet/phone/Applications/Sveglia.app'
+PASS [bash] installazione, uicache fallisce: exit=1, .deb cancellato=True 
+PASS [bash] installazione, dpkg fallisce: exit=2, .deb cancellato=True 
+PASS [bash] import token con soli strumenti iPhone (501, 600, token mai stampato) 
+PASS [bash] diagnosi token: mostra il file 0600 
+PASS [bash] rollback: file Sveglia via, altre preferenze intatte ['com.apple.altro.plist']
+PASS [bash] controllo rollback: prima 0, dopo 4 (4 = pulito) 
+PASS [bash] rollback con killall assente: non si blocca exit=0
+PASS prerm nel .deb uguale ai sorgenti ed eseguibile 
+PASS postrm nel .deb uguale ai sorgenti ed eseguibile 
+PASS postrm remove                        -> cancella token/preferenze 
+PASS postrm purge                         -> cancella token/preferenze 
+PASS postrm upgrade                       -> il token resta 
+PASS postrm failed-upgrade                -> il token resta 
+PASS postrm abort-install                 -> il token resta 
+PASS postrm abort-upgrade                 -> il token resta 
+PASS postrm disappear                     -> il token resta 
+PASS postrm remove          (no killall)  -> cancella token/preferenze 
+PASS postrm purge           (no killall)  -> cancella token/preferenze 
+PASS postrm upgrade         (no killall)  -> il token resta 
+PASS postrm failed-upgrade  (no killall)  -> il token resta 
+PASS postrm abort-install   (no killall)  -> il token resta 
+PASS postrm abort-upgrade   (no killall)  -> il token resta 
+PASS postrm disappear       (no killall)  -> il token resta 
+PASS prerm remove   -> chiude l'app 
+PASS prerm upgrade  -> niente 
+
+53/53 prove superate

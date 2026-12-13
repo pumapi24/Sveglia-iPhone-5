@@ -1,0 +1,46 @@
+INSTALLAZIONE DALLA VM UBUNTU - Sveglia 1.0.2
+(iPhone collegato via USB, iproxy 6022->22 attivo, alias "ssh iphone5")
+Copia prima sveglia.deb nella cartella home della VM (~/sveglia.deb). Un comando per riga.
+La password di root dell'iPhone viene chiesta a ogni comando.
+Se sull'iPhone c'e' gia' la 1.0.0 o la 1.0.1, i comandi 1-3 la aggiornano (il token resta).
+
+0) controlla il file nella VM: deve stampare fb12bb4c8bba3d546a16c1c89afa536079f2bd41cbe2d93d0a22b4f43ab46bd0
+sha256sum ~/sveglia.deb
+
+1) copia il pacchetto sull'iPhone (basta "cat", c'e' sempre)
+ssh iphone5 'cat > /tmp/sveglia.deb' < ~/sveglia.deb
+
+2) controlla sull'iPhone che la copia sia intatta: deve stampare INTEGRO.
+   (Se sull'iPhone non c'e' sha256sum/shasum confronta solo la dimensione: 908042 byte.)
+   Se stampa ROTTO, rifai il punto 1.
+H=$(sha256sum < ~/sveglia.deb | cut -c1-64); N=$(wc -c < ~/sveglia.deb); ssh iphone5 "f=/tmp/sveglia.deb; h=; if command -v sha256sum >/dev/null 2>&1; then h=\$(sha256sum < \$f | cut -c1-64); elif command -v shasum >/dev/null 2>&1; then h=\$(shasum -a 256 < \$f | cut -c1-64); fi; n=\$(wc -c < \$f | tr -d ' '); if [ -n \"\$h\" ]; then [ \"\$h\" = $H ] && echo 'INTEGRO (sha256)' || { echo 'ROTTO: ricopia il file'; exit 1; }; else [ \"\$n\" = $N ] && echo 'INTEGRO (solo dimensione, sha256 non disponibile)' || { echo 'ROTTO: ricopia il file'; exit 1; }; fi"
+
+3) installa e aggiorna le icone; il file in /tmp viene cancellato anche se qualcosa va storto
+ssh iphone5 'dpkg -i /tmp/sveglia.deb && su mobile -c /usr/bin/uicache; s=$?; rm -f /tmp/sveglia.deb; exit $s'
+
+   Se "su mobile" da' errore, l'app e' installata lo stesso: aggiorna le icone cosi'
+ssh iphone5 '/usr/bin/uicache'
+
+4) TOKEN, senza digitarlo sull'iPhone (una volta sola; non serve se c'era gia').
+   Scrive "Token: ", tu incolli o digiti il token (non si vede) e premi Invio;
+   poi ssh chiede la password dell'iPhone. Deve comparire OK.
+read -rsp 'Token: ' T; echo; if [ -n "$T" ]; then printf '%s' "$T" | ssh iphone5 'umask 077; F=/var/mobile/Library/Preferences/ch.isan.sveglia.token; cat > "$F.tmp" && chown 501:501 "$F.tmp" && chmod 600 "$F.tmp" && mv -f "$F.tmp" "$F" && echo OK'; else echo 'Token vuoto: niente inviato'; fi; unset T
+
+   Poi apri l'app Sveglia (se era gia' aperta: tasto Home e riaprila).
+   Deve comparire in verde «Token importato» e in alto a sinistra «hub collegato».
+
+Controllo installazione (deve dire "install ok installed", versione 1.0.2 e mostrare la cartella)
+ssh iphone5 'dpkg -s ch.isan.sveglia | head -4; ls /Applications/Sveglia.app'
+
+Se l'app dice «il file non si cancella»
+ssh iphone5 'rm -f /var/mobile/Library/Preferences/ch.isan.sveglia.token'
+
+TOGLIERE L'APP (rollback): toglie l'app, il token e le impostazioni, poi aggiorna le icone
+ssh iphone5 'dpkg -r ch.isan.sveglia; s=$?; P=/var/mobile/Library/Preferences; rm -f $P/ch.isan.sveglia.plist $P/ch.isan.sveglia.token $P/ch.isan.sveglia.token.tmp; killall cfprefsd 2>/dev/null; su mobile -c /usr/bin/uicache; exit $s'
+
+Controllo dopo il rollback: deve stampare 0 e poi una riga che dice che il pacchetto non e' installato
+ssh iphone5 'ls /var/mobile/Library/Preferences | grep -c ch.isan.sveglia; dpkg -s ch.isan.sveglia 2>&1 | head -1'
+
+SE L'APP SI CHIUDE SUBITO ALL'AVVIO (solo in quel caso): versione di ripiego con la firma della 1.0.1.
+Copia fallback/sveglia-1.0.2-platform.deb nella VM come ~/sveglia.deb e rifai i punti 0-3
+(al punto 0 deve stampare 4c630260205b20d8f4e0cfc6896e4db1e83f8f596a7eb146df181e9fa5eaca9e; il punto 2 controlla da solo il file che hai copiato).

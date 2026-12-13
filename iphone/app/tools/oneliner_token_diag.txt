@@ -1,0 +1,1 @@
+ssh iphone5 'ls -l /var/mobile/Library/Preferences/ch.isan.sveglia.token /var/mobile/Library/Preferences/ch.isan.sveglia.plist; ls -d /var/mobile/Containers/Data/Application/*/Library/Preferences/ch.isan.sveglia.plist' 2>&1

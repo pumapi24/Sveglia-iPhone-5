@@ -1,0 +1,9 @@
+Package: ch.isan.sveglia.luci
+Name: Sveglia Luci
+Version: 1.0.1
+Architecture: iphoneos-arm
+Description: Tasti volume per le luci della camera (Activator). Giu' tenuto: spegne solo le Hue della camera (mai la Scrivania). Su tenuto: luce soffusa. Ignorati mentre suona la sveglia.
+Maintainer: isan
+Author: isan
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.6200), libactivator (>= 1.9.13), ch.isan.sveglia (>= 1.1.0)

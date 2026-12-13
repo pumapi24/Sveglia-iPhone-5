@@ -1,0 +1,11 @@
+# /etc/network/interfaces.d/ospiti-tuya  -  chiavetta Wi-Fi verso la rete OSPITI, solo per l'interruttore Tuya.
+# allow-hotplug (non "auto"): se la chiavetta manca, il boot non si ferma.
+# Niente gateway e niente DNS dalla rete ospiti: la via di default resta enp2s0.
+allow-hotplug [IF_OSPITI]
+iface [IF_OSPITI] inet dhcp
+    wpa-conf /etc/wpa_supplicant/wpa_supplicant-ospiti.conf
+    metric 900
+    # niente IPv6 su questa interfaccia (niente RA, niente rotta di default IPv6)
+    pre-up sysctl -qw net.ipv6.conf.[IF_OSPITI].disable_ipv6=1
+    # cintura e bretelle: se per qualche motivo arriva una rotta di default dalla rete ospiti, la tolgo
+    post-up ip route del default dev [IF_OSPITI] 2>/dev/null || true

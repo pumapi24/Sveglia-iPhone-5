@@ -1,0 +1,1 @@
+ssh iphone5 'dpkg -r ch.isan.sveglia; s=$?; P=/var/mobile/Library/Preferences; rm -f $P/ch.isan.sveglia.plist $P/ch.isan.sveglia.token $P/ch.isan.sveglia.token.tmp; killall cfprefsd 2>/dev/null; su mobile -c /usr/bin/uicache; exit $s'

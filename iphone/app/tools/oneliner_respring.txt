@@ -1,0 +1,1 @@
+ssh iphone5 'killall -9 SpringBoard'

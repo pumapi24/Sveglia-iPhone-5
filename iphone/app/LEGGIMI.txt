@@ -1,0 +1,123 @@
+SVEGLIA PER L'IPHONE 5 - cosa fa e come si usa (versione 1.0.7)
+================================================================
+
+COSA VEDI (l'app si usa solo in orizzontale, in tutti e due i versi)
+- Un orologio grande con i secondi, su sfondo nero effetto pelle.
+- Sotto l'orologio: il giorno e la data.
+- In alto a sinistra un pallino: verde "hub collegato" se il hub risponde,
+  rosso se c'e' un problema (per esempio "hub non raggiungibile").
+- In alto a destra l'ingranaggio: le impostazioni.
+- In basso due tasti argento:
+    «Spegni tutto»  spegne tutte le luci Hue e l'interruttore Tuya.
+                    Puo' metterci fino a 20 secondi: nel tasto gira una rotellina.
+    «Camera»        accende la luce della camera se e' spenta, la spegne se e' accesa.
+                    Sotto la scritta vedi "ora accesa" o "ora spenta".
+- Dopo ogni tasto compare un messaggio: verde = fatto, giallo = fatto solo in parte
+  (ti dice cosa e' riuscito e cosa no), rosso = non e' andato.
+
+LO SCHERMO
+- Resta sempre acceso finche' l'app e' aperta (tienilo in carica).
+- Di notte (di serie dalle 22 alle 7) lo schermo va al minimo e un velo nero copre
+  i tasti. Tocca lo schermo una volta: torna luminoso per 20 secondi e puoi premere i tasti.
+  Gli orari si cambiano nelle impostazioni, e la funzione si puo' spegnere.
+
+LA PRIMA VOLTA: IL TOKEN
+Il token e' la "chiave" che permette all'app di comandare il hub. Non e' dentro l'app.
+Ci sono due modi per metterlo; basta uno.
+
+Modo A - dalla VM (consigliato, niente da digitare sull'iPhone)
+1. Nella VM Ubuntu lancia il comando del punto 4 di INSTALLA.txt.
+2. Quando compare "Token: " incolla il token e premi Invio (non si vede mentre scrivi:
+   e' normale). Poi metti la password dell'iPhone. Deve comparire OK.
+3. Apri l'app Sveglia (se e' gia' aperta basta aspettare qualche secondo).
+   Compare in verde «Token importato». Fatto: l'app cancella da sola il file.
+   Se invece compare un messaggio rosso (file vuoto o token non valido), rifai il punto 1.
+
+Modo B - sull'iPhone
+1. Apri l'app: la prima volta si aprono da sole le impostazioni
+   (altrimenti tocca l'ingranaggio in alto a destra).
+2. Nel campo "Token del hub" digita il token (inizia con hl_). Con «Mostra» vedi cosa scrivi.
+   Se c'e' gia' un token salvato, lascia il campo vuoto per tenerlo.
+3. Tocca «Prova collegamento»: deve comparire in verde "Hub collegato".
+4. Tocca «Salva».
+In alto a destra nelle impostazioni c'e' la versione dell'app (per esempio «v1.0.7»):
+serve per controllare quale versione e' installata.
+L'indirizzo del hub e' gia' giusto (http://10.77.0.1:8077): non serve toccarlo.
+Per sicurezza l'app accetta solo due indirizzi: http://10.77.0.1:8077 (hotspot) e
+http://[IP_TAILSCALE_HUB]:8077 (Tailscale). Con qualsiasi altro indirizzo dice
+«Indirizzo del hub non consentito», non lo salva e non manda il token.
+
+LE SVEGLIE (novita' 1.0.5)
+- Dove: ingranaggio in alto a destra -> «Sveglie». Fino a 4 sveglie. Per ognuna: ora, interruttore acceso/spento,
+  i giorni (L M M G V S D, lunedi' per primo) e il suono (6 suoni, toccandoli li senti).
+- Nessun giorno scelto = suona UNA VOLTA SOLA (alla prossima volta che l'orologio segna quell'ora) e poi si spegne da sola.
+- In alto, accanto all'ingranaggio, c'e' la riga «Sveglia: mar 06:30» (o «oggi», «domani», «Posticipata: 06:39»,
+  «Nessuna sveglia»). Resta visibile anche di notte.
+- Quando suona (app aperta): schermo intero con l'ora, il tasto «Posticipa 9 min» e il tasto «Stop». Il suono si ripete
+  finche' non tocchi uno dei due. Suona anche con l'interruttore del silenzioso; il volume e' quello del telefono
+  (con la 1.0.6 lo alza l'app, ma lascialo comunque non a zero). La luminosita' bassa della notte si toglie da sola.
+- Se l'app e' in secondo piano (hai premuto Home, o lo schermo si e' spento) e c'e' almeno una sveglia accesa: dalla 1.0.7
+  l'app resta viva con un suono MUTO in ripetizione (non lo senti e non disturba la musica di altre app) e all'ora suona
+  LEI, come quando e' aperta: volume che sale fino a «Volume sveglia», anche col silenzioso. Sul blocco schermo compare un
+  banner «Sveglia 06:30: tocca per fermarla»: toccalo per aprire l'app (schermata con Posticipa 9 min / Stop), oppure
+  tienilo premuto/scorrilo per i tasti «Stop» e «Posticipa 9 min» senza aprire l'app.
+- Se l'app e' CHIUSA (per esempio l'hai tolta dal selettore delle app scorrendo verso l'alto) o iOS l'ha chiusa: suona la
+  notifica di iOS, UNA volta, per al massimo 20 secondi, e RISPETTA l'interruttore del silenzioso e il volume. Non ha il
+  tasto Posticipa: tocca la notifica (entro 5 minuti dall'ora) per aprire l'app. Quindi: NON chiudere l'app dal selettore.
+- Per stare tranquillo: lascia Sveglia APERTA o in secondo piano (non chiusa) sul comodino, telefono in carica.
+- Costo: finche' c'e' almeno una sveglia accesa l'app usa un po' di batteria per tenere il suono muto; con tutte le sveglie
+  spente non fa nulla. E' il motivo per cui il telefono va tenuto in carica. iOS puo' comunque chiudere un'app: per questo
+  la notifica con il suono resta come rete di sicurezza (se l'app muore mentre suona, la notifica arriva entro circa un
+  minuto).
+- Se apri l'app dopo piu' di 5 minuti dall'ora, la sveglia e' «persa»: non suona e ti avvisa («Sveglia delle 06:30 persa»).
+- VOLUME SVEGLIA (novita' 1.0.6): in Sveglie, in alto, c'e' il cursore «Volume sveglia» (predefinito 80%, da 20% a 100%),
+  uguale per tutte le sveglie. Quando una sveglia suona (con l'app aperta o in secondo piano), l'app alza da sola il volume del telefono fino a
+  quel livello, anche se l'avevi lasciato basso o a zero, con una salita dolce di circa 10 secondi (parte piano e cresce).
+  Quando premi «Stop» o «Posticipa 9 min» il volume del telefono torna quello di prima; al nuovo squillo (dopo il
+  posticipo) lo rialza di nuovo. Il tasto «Prova volume» fa sentire il suono scelto per 5 secondi a quel livello
+  (toccalo di nuovo per fermarlo) e poi rimette il volume com'era.
+- Il volume di sistema si cambia con un metodo non ufficiale di Apple (va bene sul tuo iPhone con jailbreak, non
+  sull'App Store). Non e' ancora provato su un telefono vero: se non funziona, la sveglia suona lo stesso ma con il
+  volume del telefono; sotto il cursore, dopo «Prova volume», l'app scrive quale metodo ha usato.
+- La NOTIFICA (solo se l'app e' chiusa) non usa il «Volume sveglia»: la decide iOS e segue il volume del telefono.
+- Le sveglie restano salvate sul telefono (nessuna rete usata).
+
+SE QUALCOSA NON VA
+- "Hub non raggiungibile": l'iPhone deve essere sul Wi-Fi «[SSID_HOTSPOT]»
+  e [HOST_HUB] deve essere acceso.
+- "Token mancante o sbagliato": rimetti il token (modo A o B).
+- Pallino rosso «controllo fermo»: dopo un token sbagliato (401) o un accesso negato (403)
+  l'app smette di interrogare il hub da sola, per non farsi bloccare. Riparte appena
+  cambi token o indirizzo (o quando un tasto funziona di nuovo).
+- "Accesso negato: indirizzo non permesso": l'iPhone non e' sull'hotspot giusto
+  (il hub accetta solo l'indirizzo 10.77.0.10).
+- "Troppi tentativi sbagliati": dopo tanti token sbagliati il hub blocca per un minuto.
+- "Spento solo in parte": una parte e' spenta, l'altra no; il messaggio dice quale.
+- "Il hub non ha risposto entro 25 secondi": guarda le luci e, se serve, riprova.
+- «iOS ha bloccato la connessione (ATS)»: e' il problema della versione 1.0.2;
+  installa la versione nuova (questa).
+- La sveglia non suona con l'app chiusa: controlla in Impostazioni di iOS -> Notifiche -> Sveglia che le notifiche
+  siano consentite, e ricorda che la notifica segue il silenzioso e il volume.
+- «Token importato, ma il file non si cancella»: il token funziona; per pulizia usa il
+  comando "rm" che trovi in INSTALLA.txt.
+
+Pacchetto: sveglia.deb (versione 1.0.7) - impronta SHA-256:
+34d0976e1cd3f775c73626a8ca10e658534267930c08d97b6c63b3784f8661f1
+
+NOVITA' DELLA 1.1
+- Alba: 30 minuti prima della sveglia le luci della camera si accendono piano piano, luce calda.
+  Si cambia in Impostazioni: "Alba con le luci" (No, 15, 30, 45 minuti).
+  Se spegni le luci a mano, l'alba si ferma.
+- Buongiorno: dopo Stop una voce dice a che ora e' suonata la sveglia, il giorno, il tempo a [CITTA] e ti ricorda di guardare gli appuntamenti.
+  Si spegne in Impostazioni: "Buongiorno parlato dopo Stop".
+- Suoni per dormire: tocca la luna in alto a destra. Scegli pioggia, mare, rumore bianco o una radio (Radio Swiss Classic, Ambient Sleeping Pill).
+  Scegli i minuti e tocca Avvia. Alla fine il suono si abbassa piano e si ferma.
+- Tasti del volume (dopo l'installazione di Activator):
+  tieni premuto VOLUME GIU' = spegne le luci Hue della camera (NON la Scrivania: stacca l'iPhone).
+  tieni premuto VOLUME SU = luce bassa e calda (di nuovo = spenta).
+  Il telefono vibra un attimo quando ha funzionato.
+  Mentre suona la sveglia i tasti non toccano le luci.
+
+Novita' 1.1.2: l'app parte girata con il tasto Home a SINISTRA e i tasti del volume in alto (prima era il contrario); se muovi il telefono si gira ancora nei due versi orizzontali. Il buongiorno di riserva (voce di iOS) dice «E ricordati di dare un'occhiata ai tuoi appuntamenti di oggi.»
+
+Novita' 1.1.3: pioggia e mare nuovi, registrazioni vere con licenza CC0 (pubblico dominio): pioggia = "Rain (loopable)" di Ylmir (OpenGameArt), mare = "Waves on beach - Saint-Cyprien Plage" di Sadiquecat (Freesound 761859). Fonti, elaborazione e licenze in SUONI-FONTI.txt. Il rumore bianco e' invariato. Al posto di Rai Radio 3 c'e' la radio «Ambient Sleeping Pill» (ambient, MP3 256 kbps). Se avevi scelto Rai Radio 3, ora si sceglie da solo Radio Swiss Classic. Serve l'hub 0.3.4 (prima l'hub, poi l'app).

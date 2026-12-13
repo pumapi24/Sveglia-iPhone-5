@@ -1,0 +1,23 @@
+PASS spegni-tutto tutto ok                  HTTP 200   0.0s esito=0  Tutto spento | Luci Hue: spente ✓ / Interruttore Tuya: spento ✓
+PASS spegni-tutto Tuya disattivato          HTTP 200   0.0s esito=0  Tutto spento | Luci Hue: spente ✓ / Interruttore Tuya: disattivato
+PASS spegni-tutto 502 Hue ok, Tuya errore   HTTP 502   0.0s esito=1  Spento solo in parte | Luci Hue: spente ✓ / Interruttore Tuya: NON riuscito (Tuya cloud: timeout)
+PASS spegni-tutto 502 Hue errore, Tuya ok   HTTP 502   0.0s esito=1  Spento solo in parte | Luci Hue: NON riuscito (bridge Hue non raggiungibile) / Interruttore Tuya: spento ✓
+PASS spegni-tutto 502 tutto in errore       HTTP 502   0.0s esito=2  Non sono riuscito a spegnere | Luci Hue: NON riuscito (bridge Hue non raggiungibile) / Interruttore Tuya: NON riuscito (Tuya cloud: timeout)
+PASS spegni-tutto lento (12 s) e 502        HTTP 502  12.0s esito=1  Spento solo in parte | Luci Hue: spente ✓ / Interruttore Tuya: NON riuscito (Tuya cloud: timeout)
+PASS spegni-tutto oltre il timeout          HTTP -     3.0s esito=2  Il hub non ha risposto entro 25 secondi | Qualcosa potrebbe essere già spento: guarda le luci e, se serve, riprova.
+PASS camera accende                         HTTP 200   0.0s esito=0  Camera accesa | 
+PASS camera spegne                          HTTP 200   0.0s esito=0  Camera spenta | 
+PASS camera, Hue non risponde               HTTP 502   0.0s esito=2  Camera: le luci Hue non rispondono | bridge Hue non raggiungibile
+PASS ora (prova collegamento)               HTTP 200   0.0s esito=0  Hub collegato | Ora del hub: 22:08
+PASS token sbagliato                        HTTP 401   0.0s esito=2  Token mancante o sbagliato | Tocca l'ingranaggio in alto a destra e ricontrolla il token.
+PASS token mancante                         HTTP 401   0.0s esito=2  Token mancante o sbagliato | Tocca l'ingranaggio in alto a destra e ricontrolla il token.
+PASS IP non permesso (localhost, token giusto) HTTP 403   0.0s esito=2  Accesso negato: indirizzo non permesso | Il hub accetta solo l'iPhone sull'hotspot «[SSID_HOTSPOT]» (10.77.0.10).
+PASS IP non permesso (localhost, senza token) HTTP 403   0.0s esito=2  Accesso negato: indirizzo non permesso | Il hub accetta solo l'iPhone sull'hotspot «[SSID_HOTSPOT]» (10.77.0.10).
+PASS IP ammesso, senza token -> 401         HTTP 401   0.0s esito=2  Token mancante o sbagliato | Tocca l'ingranaggio in alto a destra e ricontrolla il token.
+PASS metodo sbagliato (GET su /camera)      HTTP 405   0.0s esito=2  Il hub non conosce questo comando (405) | usa POST
+PASS /salute da localhost (senza filtro)    HTTP 200
+PASS troppi tentativi (429)                 HTTP 429   0.0s esito=2  Troppi tentativi sbagliati | Il hub ti blocca per un minuto: aspetta e riprova.
+PASS hub non raggiungibile                  HTTP -     0.0s esito=2  Hub non raggiungibile | L'iPhone è collegato al Wi-Fi «[SSID_HOTSPOT]»? Il hub è acceso?
+PASS errore ATS -1022                       esito=2  iOS ha bloccato la connessione (ATS) | L'app non è configurata per http in chiaro: serve una versione corretta dell'app.
+
+21/21 prove superate

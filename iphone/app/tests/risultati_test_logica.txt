@@ -1,0 +1,39 @@
+PASS url http://10.77.0.1:8077                         -> http://10.77.0.1:8077
+PASS url http://10.77.0.1:8077/                        -> http://10.77.0.1:8077
+PASS url   HTTP://10.77.0.1:8077//                     -> http://10.77.0.1:8077
+PASS url http://[IP_TAILSCALE_HUB]:8077                   -> http://[IP_TAILSCALE_HUB]:8077
+PASS url Http://[IP_TAILSCALE_HUB]:8077/                  -> http://[IP_TAILSCALE_HUB]:8077
+PASS url https://10.77.0.1:8077                        -> RIFIUTATO
+PASS url http://10.77.0.1:8078                         -> RIFIUTATO
+PASS url http://10.77.0.1                              -> RIFIUTATO
+PASS url http://10.77.0.1:80                           -> RIFIUTATO
+PASS url http://user@10.77.0.1:8077                    -> RIFIUTATO
+PASS url http://user:pw@10.77.0.1:8077                 -> RIFIUTATO
+PASS url http://10.77.0.1:8077/api                     -> RIFIUTATO
+PASS url http://10.77.0.1:8077/?x=1                    -> RIFIUTATO
+PASS url http://10.77.0.1:8077#a                       -> RIFIUTATO
+PASS url http://10.77.0.2:8077                         -> RIFIUTATO
+PASS url http://evil.example:8077                      -> RIFIUTATO
+PASS url http://10.77.0.1:8077.evil.example            -> RIFIUTATO
+PASS url http://10.77.0.1:8077@evil.example            -> RIFIUTATO
+PASS url http://[::1]:8077                             -> RIFIUTATO
+PASS url 10.77.0.1:8077                                -> RIFIUTATO
+PASS url                                               -> RIFIUTATO
+PASS richiesta: hub fuori whitelist -> nessun URL
+PASS richiesta: vecchio valore con percorso -> nessun URL
+PASS richiesta: hub nil -> nessun URL
+PASS richiesta: percorso non dell'app -> nessun URL
+PASS richiesta: hotspot -> http://10.77.0.1:8077/spegni-tutto
+PASS richiesta: tailscale -> .../camera
+PASS gate: all'inizio il controllo gira
+PASS gate: 200 -> gira
+PASS gate: 502 -> gira (problema luci, non di accesso)
+PASS gate: hub non raggiungibile -> gira
+PASS gate: 429 -> gira (il blocco del hub dura 1 minuto)
+PASS gate: 401 -> fermo
+PASS gate: resta fermo anche se poi il hub non risponde
+PASS gate: token/indirizzo cambiati -> riparte
+PASS gate: 403 -> fermo
+PASS gate: tasto premuto a mano con 200 -> riparte
+
+37/37 prove superate

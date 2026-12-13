@@ -1,0 +1,1 @@
+ssh iphone5 'ls -l /Applications/Sveglia.app' 2>&1 | grep -c 'sveglia_.*wav'
