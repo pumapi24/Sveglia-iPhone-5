@@ -68,3 +68,7 @@ File di esempio:
 
 - I test sono in `hub-luci/tests` e `iphone/app/tests`. Dopo la sostituzione dei dati personali con i segnaposto, alcuni test che controllano il saluto o la città vanno adattati ai tuoi valori.
 - `iphone/app/SHA256SUMS` si riferisce ai pacchetti originali, che non sono nel repo.
+
+## Limiti noti (v1)
+
+Alcuni segnaposto (es. `[LAT]` in `hub-luci/app/hubluci/buongiorno.py`, `[TUYA_DEVICE_ID]` nei test) vanno sostituiti con valori reali prima di usare il codice: così com'è, parte dei test di hub-luci fallisce. Correzione prevista in una versione successiva.
