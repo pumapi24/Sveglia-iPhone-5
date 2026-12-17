@@ -10,7 +10,8 @@ COSA VEDI (l'app si usa solo in orizzontale, in tutti e due i versi)
 - In basso due tasti argento:
     «Spegni tutto»  spegne tutte le luci Hue e l'interruttore Tuya.
                     Puo' metterci fino a 20 secondi: nel tasto gira una rotellina.
-    «Camera»        accende la luce della camera se e' spenta, la spegne se e' accesa.
+    «Camera»        accende la luce soffusa della camera (8%, 2200 K) se e' spenta,
+                    la spegne se e' accesa (dal 17 dic 2026; prima accendeva la camera piena).
                     Sotto la scritta vedi "ora accesa" o "ora spenta".
 - Dopo ogni tasto compare un messaggio: verde = fatto, giallo = fatto solo in parte
   (ti dice cosa e' riuscito e cosa no), rosso = non e' andato.

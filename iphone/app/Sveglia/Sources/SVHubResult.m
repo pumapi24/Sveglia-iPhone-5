@@ -75,7 +75,7 @@ static NSString *SVErr(NSDictionary *part) {
                       body:(NSData *)body netError:(NSInteger)netError
 {
     BOOL spegni = [path isEqualToString:SV_PATH_SPEGNI];
-    BOOL camera = [path isEqualToString:SV_PATH_CAMERA];
+    BOOL camera = [path isEqualToString:SV_PATH_CAMERA] || [path isEqualToString:SV_PATH_SOFFUSA];   // stessa risposta {"on": ...}
 
     // 1) nessuna risposta HTTP: errore di rete
     if (status == 0) {

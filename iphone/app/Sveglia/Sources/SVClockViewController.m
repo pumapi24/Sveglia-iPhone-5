@@ -403,7 +403,7 @@
     _message.textColor = SV_COLOR_TEXT;
     _message.text = @"Camera\u2026";
     _messageUntil = nil;
-    [[SVHubClient shared] call:@"POST" path:SV_PATH_CAMERA token:nil hub:nil done:^(SVHubResult *r) {
+    [[SVHubClient shared] call:@"POST" path:SV_PATH_SOFFUSA token:nil hub:nil done:^(SVHubResult *r) {   // 16 dic 2026: scambiato con volume + (prima: /camera)
         [self setBusy:NO on:self->_btnCamera];
         [self show:r];
         [self updateHubStatus:r];

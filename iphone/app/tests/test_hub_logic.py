@@ -20,8 +20,10 @@ subprocess.check_call("gcc -std=gnu99 $(gnustep-config --objc-flags) -o %s %s/re
                       % (CLI, HERE, HERE), shell=True)
 
 class FakeHue:
-    mode, delay, camera_on = "ok", 0, False
+    mode, delay, camera_on, last_on_state = "ok", 0, False, None
     def configured(self): return True
+    def build_state(self, req): return {"on": True, "bri": 20, "ct": 455}
+    def resolve_group(self, ref): return "83"
     def all_off(self):
         time.sleep(self.delay)
         if self.mode == "fail": raise HueError("bridge Hue non raggiungibile", 502)
@@ -29,7 +31,13 @@ class FakeHue:
     def toggle_group(self, ref, on_state=None):
         if self.mode == "fail": raise HueError("bridge Hue non raggiungibile", 502)
         FakeHue.camera_on = not FakeHue.camera_on
+        if FakeHue.camera_on: FakeHue.last_on_state = on_state
         return {"group": "83", "name": "Camera", "on": FakeHue.camera_on, "ok": True}
+
+class FakeMattino:                              # hub 0.3.6+: memoria della luce soffusa (alba)
+    gruppo = "camera"
+    def dimentica_soffusa(self): pass
+    def segna_soffusa(self, on, stato=None): pass
 
 class FakeTuya:
     mode, delay = "ok", 0
@@ -41,11 +49,12 @@ class FakeTuya:
         return {"on": bool(on), "mode": "cloud"}
 
 def start(allowed):
-    cfg = {"allowed_nets": allowed, "timezone": "Europe/Zurich", "hue": {}, "tuya": {}, "groups": {}}
+    cfg = {"allowed_nets": allowed, "timezone": "Europe/Zurich", "hue": {}, "tuya": {}, "groups": {},
+           "camera_on_state": {"on": True, "bri": 216, "ct": 179}}   # come config.json: 85%, 5600 K
     st = server.State.__new__(server.State)
     import ipaddress, threading as th
     from zoneinfo import ZoneInfo
-    st.cfg, st.hue, st.tuya = cfg, FakeHue(), FakeTuya()
+    st.cfg, st.hue, st.tuya, st.mattino = cfg, FakeHue(), FakeTuya(), FakeMattino()
     st.nets = [ipaddress.ip_network(n) for n in allowed]
     st.tz, st.fails, st.lock = ZoneInfo("Europe/Zurich"), {}, th.Lock()
     srv = server.ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
@@ -109,6 +118,8 @@ res = [
     case("spegni-tutto oltre il timeout", G, "POST", "/spegni-tutto", ok_tok, tuya_d=8, timeout=3, want_status=0, want_esito=ERR, want_in="25 secondi"),
     case("camera accende", G, "POST", "/camera", ok_tok, want_status=200, want_esito=OK, want_in="Camera accesa"),
     case("camera spegne", G, "POST", "/camera", ok_tok, want_status=200, want_esito=OK, want_in="Camera spenta"),
+    case("luce soffusa accende (tasto Camera)", G, "POST", "/luce-soffusa", ok_tok, want_status=200, want_esito=OK, want_in="Camera accesa"),
+    case("luce soffusa spegne (tasto Camera)", G, "POST", "/luce-soffusa", ok_tok, want_status=200, want_esito=OK, want_in="Camera spenta"),
     case("camera, Hue non risponde", G, "POST", "/camera", ok_tok, hue="fail", want_status=502, want_esito=ERR, want_in="Hue non rispondono"),
     case("ora (prova collegamento)", G, "GET", "/ora", ok_tok, want_status=200, want_esito=OK, want_in="Hub collegato"),
     case("token sbagliato", G, "POST", "/camera", "hl_sbagliato", want_status=401, want_esito=ERR, want_in="Token mancante o sbagliato"),
@@ -122,6 +133,12 @@ res = [
 st_, body_, _, _ = app_request(B, "GET", "/salute", None)
 ok_ = st_ == 200 and json.loads(body_).get("ok") is True
 print("%s %-38s HTTP %s" % ("PASS" if ok_ else "FAIL", "/salute da localhost (senza filtro)", st_)); res.append(ok_)
+# 17 dic 2026: /camera (volume su) accende con camera_on_state di config.json (85%, 5600 K), poi spegne
+FakeHue.last_on_state = None
+c1 = case("camera accende con camera_on_state", G, "POST", "/camera", ok_tok, want_status=200, want_esito=OK, want_in="Camera accesa")
+ok_ = c1 and FakeHue.last_on_state == {"on": True, "bri": 216, "ct": 179}
+print("%s %-38s %s" % ("PASS" if ok_ else "FAIL", "camera_on_state passato al bridge", FakeHue.last_on_state)); res.append(ok_)
+res.append(case("camera rispegne", G, "POST", "/camera", ok_tok, want_status=200, want_esito=OK, want_in="Camera spenta"))
 # 10 tentativi sbagliati in un minuto -> 429 (blocco del hub)
 for _ in range(8): app_request(G, "GET", "/ora", "hl_x")
 res.append(case("troppi tentativi (429)", G, "GET", "/ora", "hl_x", want_status=429, want_esito=ERR, want_in="Troppi tentativi"))

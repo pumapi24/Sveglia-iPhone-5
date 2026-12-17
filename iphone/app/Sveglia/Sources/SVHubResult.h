@@ -15,6 +15,7 @@ typedef enum { SVEsitoOK = 0, SVEsitoParziale = 1, SVEsitoErrore = 2 } SVEsito;
 #define SV_PATH_ORA     @"/ora"
 #define SV_PATH_SPEGNI  @"/spegni-tutto"
 #define SV_PATH_CAMERA  @"/camera"
+#define SV_PATH_SOFFUSA @"/luce-soffusa"   // 16 dic 2026: il tasto Camera fa la luce soffusa (scambio con il tasto volume +)
 
 @interface SVHubResult : NSObject {
     SVEsito _esito;

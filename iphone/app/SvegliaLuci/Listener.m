@@ -1,6 +1,6 @@
 // SvegliaLuci: due azioni Activator dentro SpringBoard.
 //   volume giu' tenuto -> POST /spegni-camera  (solo le Hue della camera; NIENTE Scrivania/Tuya: stacca l'iPhone)
-//   volume su  tenuto  -> POST /luce-soffusa   (luce bassa calda, accendi/spegni)
+//   volume su  tenuto  -> POST /camera         (16 dic 2026: scambiato con il tasto Camera dell'app; prima /luce-soffusa)
 // Mentre la sveglia suona (notifiche Darwin dall'app) i tasti tornano normali:
 // l'evento non viene consumato, nessuna chiamata al hub.
 // Token e indirizzo del hub: dalle impostazioni dell'app (ch.isan.sveglia), mai scritti nel log.
@@ -86,13 +86,13 @@ static void Post(NSString *path, NSArray *hubs, NSUInteger i) {
 - (void)activator:(LAActivator *)a receiveEvent:(LAEvent *)event forListenerName:(NSString *)name {
     if (Squilla()) { NSLog(@"[SvegliaLuci] sveglia in corso: tasto lasciato al sistema"); return; }
     event.handled = YES;
-    Post([name isEqualToString:L_SPEGNI] ? @"/spegni-camera" : @"/luce-soffusa", Hubs(), 0);
+    Post([name isEqualToString:L_SPEGNI] ? @"/spegni-camera" : @"/camera", Hubs(), 0);
 }
 - (NSString *)activator:(LAActivator *)a requiresLocalizedTitleForListenerName:(NSString *)name {
-    return [name isEqualToString:L_SPEGNI] ? @"Luci: camera spenta" : @"Luci: luce soffusa";
+    return [name isEqualToString:L_SPEGNI] ? @"Luci: camera spenta" : @"Luci: camera accendi/spegni";
 }
 - (NSString *)activator:(LAActivator *)a requiresLocalizedDescriptionForListenerName:(NSString *)name {
-    return [name isEqualToString:L_SPEGNI] ? @"Spegne le luci Hue della camera (non la Scrivania)" : @"Accende o spegne una luce bassa e calda";
+    return [name isEqualToString:L_SPEGNI] ? @"Spegne le luci Hue della camera (non la Scrivania)" : @"Accende o spegne le luci Hue della camera (come il tasto Camera di prima)";
 }
 - (NSString *)activator:(LAActivator *)a requiresLocalizedGroupForListenerName:(NSString *)name { return @"Sveglia"; }
 - (NSArray *)activator:(LAActivator *)a requiresCompatibleEventModesForListenerWithName:(NSString *)name {

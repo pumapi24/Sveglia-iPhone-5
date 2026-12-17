@@ -9,7 +9,10 @@ Versione **v1**, 13 dicembre 2026.
 - **Alba graduale.** Prima della sveglia le luci Hue della camera si accendono piano, dal 5% al 100%.
 - **Buongiorno parlato.** Quando la sveglia suona, una voce dice l'ora, il meteo e gli appuntamenti del giorno. Il nome e la città si impostano in `config.json`, nella sezione `buongiorno`.
 - **Spegnimento delle 2 di notte.** Spegne solo il gruppo Hue della camera, nient'altro.
-- **Tasti volume (Sveglia Luci).** Tieni premuto Giù per spegnere le luci della camera, Su per una luce soffusa.
+- **Tasti per le luci della camera** (dal 17 dic 2026, stessa v1). Tutti e due sono interruttori: se in camera c'è una luce accesa la spengono, altrimenti accendono.
+  - Tasto **Camera** dell'app: accende la **luce soffusa** (8%, 2200 K).
+  - **Volume Su** tenuto premuto (Sveglia Luci): accende la camera all'**85% a 5600 K** (`camera_on_state` in `config.json`, vedi `hub-luci/data-esempio/config.json`).
+  - **Volume Giù** tenuto premuto: spegne solo le luci della camera.
 - **Suoni per dormire** (pioggia, mare, rumore bianco) e radio.
 - **Watchdog Wi-Fi sull'iPhone.** Se l'iPhone perde l'hotspot per due controlli di fila, riavvia il Wi-Fi da solo (al massimo una volta ogni 10 minuti).
 - **Accesso con chiave.** L'app parla con l'hub solo con un token personale (scope `sveglia`). L'hub tiene solo l'hash del token.
