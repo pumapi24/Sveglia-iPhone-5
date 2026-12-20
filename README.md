@@ -21,7 +21,7 @@ Versione **v1**, 13 dicembre 2026.
 
 | Parte | Versione | Cartella |
 |---|---|---|
-| App iPhone «Sveglia» (`ch.isan.sveglia`) | 1.1.3 | `iphone/app/Sveglia` |
+| App iPhone «Sveglia» (`ch.isan.sveglia`) | 1.0.0 | `iphone/app/Sveglia` |
 | Tweak tasti volume «Sveglia Luci» (`ch.isan.sveglia.luci`) | 1.0.1 | `iphone/app/SvegliaLuci` |
 | Hub luci (Python, Docker) | 0.3.7 | `hub-luci` |
 | Watchdog Wi-Fi + launchd (`com.[NOME].wifiwatchdog`) | v1 (12 dic 2026) | `iphone/watchdog` |

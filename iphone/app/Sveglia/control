@@ -1,6 +1,6 @@
 Package: ch.isan.sveglia
 Name: Sveglia
-Version: 1.1.3
+Version: 1.0.0
 Architecture: iphoneos-arm
 Description: Orologio da comodino con sveglie, alba con le luci Hue, buongiorno parlato e suoni per dormire (hub luci di casa).
 Maintainer: Codesan
